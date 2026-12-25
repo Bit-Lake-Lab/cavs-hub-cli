@@ -12,7 +12,7 @@ use std::path::PathBuf;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 /// `owner/repo` used to build the GitHub API and download URLs.
-const GITHUB_REPO: &str = "orelvis15/cavs-hub-cli";
+const GITHUB_REPO: &str = "Bit-Lake-Lab/cavs-hub-cli";
 
 /// How often the background check contacts GitHub (24h).
 const CHECK_INTERVAL_SECS: u64 = 24 * 60 * 60;
@@ -226,7 +226,7 @@ fn permission_hint(dir: &std::path::Path, e: std::io::Error) -> anyhow::Error {
         anyhow!(
             "cannot write to {} (permission denied).\n\
              Re-run with elevated privileges, or reinstall:\n\
-             curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install.sh | sh",
+             curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | sh",
             dir.display()
         )
     } else {

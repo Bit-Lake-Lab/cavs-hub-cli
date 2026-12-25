@@ -17,10 +17,10 @@ repo) so only content-defined-chunked, deduplicated bytes travel on push/pull.
 
 ```sh
 # Prebuilt — installs the latest release for your platform from GitHub Releases:
-curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | sh
 
 # Pin a specific version:
-curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install.sh | CAVS_VERSION=0.1.0 sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | CAVS_VERSION=0.1.0 sh
 
 # From source (this repo). Builds `cav`, and `cavs-lfs-agent` from a sibling
 # cavs-oss checkout if present:
@@ -31,10 +31,10 @@ curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install
 
 ```sh
 # Removes cav and cavs-lfs-agent from your PATH:
-curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/uninstall.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/uninstall.sh | sh
 
 # Also delete the config (~/.config/cav):
-curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/uninstall.sh | CAVS_PURGE=1 sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/uninstall.sh | CAVS_PURGE=1 sh
 ```
 
 Set `CAVS_INSTALL_DIR` if you installed to a custom directory. To remove by

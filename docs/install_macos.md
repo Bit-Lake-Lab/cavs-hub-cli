@@ -3,7 +3,7 @@
 ## Install script (recommended)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | sh
 ```
 
 This detects your architecture (Apple Silicon `arm64` or Intel `x86_64`) and
@@ -13,7 +13,7 @@ when `/usr/local/bin` is not writable).
 Override the destination with `CAVS_INSTALL_DIR`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install.sh | CAVS_INSTALL_DIR="$HOME/bin" sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | CAVS_INSTALL_DIR="$HOME/bin" sh
 ```
 
 ## Homebrew
@@ -27,7 +27,7 @@ curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install
 ## Manual download
 
 1. Download the macOS build for your architecture from the
-   [releases page](https://github.com/orelvis15/cavs-hub-cli/releases):
+   [releases page](https://github.com/Bit-Lake-Lab/cavs-hub-cli/releases):
    - Apple Silicon: `cav-aarch64-apple-darwin`
    - Intel: `cav-x86_64-apple-darwin`
 2. Make it executable and move it onto your `PATH`:
@@ -57,7 +57,7 @@ cav status
   `cav update`.
 - Uninstall:
   ```sh
-  curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/uninstall.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/uninstall.sh | sh
   ```
   Add `CAVS_PURGE=1` to also delete `~/.config/cav`. By hand:
   `rm "$(command -v cav)" "$(command -v cavs-lfs-agent)"` and remove
