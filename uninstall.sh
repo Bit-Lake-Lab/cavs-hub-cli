@@ -2,7 +2,7 @@
 # =============================================================================
 # CAVS Node uninstaller — removes the binaries the installer put on your PATH:
 #
-#   curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/uninstall.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/uninstall.sh | sh
 #
 # Removes:
 #   - cav              the CAVS Node CLI

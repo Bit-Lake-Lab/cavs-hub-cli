@@ -5,7 +5,7 @@ The install script is POSIX shell, so on Windows use one of the options below.
 ## Manual download (recommended)
 
 1. Download `cav-x86_64-pc-windows-msvc.exe` from the
-   [releases page](https://github.com/orelvis15/cavs-hub-cli/releases).
+   [releases page](https://github.com/Bit-Lake-Lab/cavs-hub-cli/releases).
 2. Rename it to `cav.exe` and place it in a folder on your `PATH`, e.g.
    `%LOCALAPPDATA%\Programs\cav\`.
 3. Add that folder to your `PATH` (PowerShell, current user):
@@ -35,7 +35,7 @@ You also need `cavs-lfs-agent.exe` (from the
 Install the [Rust toolchain](https://rustup.rs) (MSVC), then:
 
 ```powershell
-git clone https://github.com/orelvis15/cavs-hub-cli
+git clone https://github.com/Bit-Lake-Lab/cavs-hub-cli
 cd cavs-hub-cli
 cargo build --release
 # binary at target\release\cav.exe

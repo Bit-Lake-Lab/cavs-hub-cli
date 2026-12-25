@@ -3,7 +3,7 @@
 ## Install script (recommended)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | sh
 ```
 
 This detects your architecture (`x86_64` or `aarch64`) and installs `cav` and
@@ -19,13 +19,13 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile
 Override the destination with `CAVS_INSTALL_DIR`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install.sh | CAVS_INSTALL_DIR=/usr/local/bin sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | CAVS_INSTALL_DIR=/usr/local/bin sh
 ```
 
 ## Manual download
 
 1. Download the Linux build for your architecture from the
-   [releases page](https://github.com/orelvis15/cavs-hub-cli/releases):
+   [releases page](https://github.com/Bit-Lake-Lab/cavs-hub-cli/releases):
    - `cav-x86_64-unknown-linux-gnu`
    - `cav-aarch64-unknown-linux-gnu`
 2. Install it onto your `PATH`:
@@ -60,7 +60,7 @@ cav status
 - Upgrade: re-run the install script, or `cav update`.
 - Uninstall:
   ```sh
-  curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/uninstall.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/uninstall.sh | sh
   ```
   Add `CAVS_PURGE=1` to also delete `~/.config/cav`. By hand:
   `rm "$(command -v cav)" "$(command -v cavs-lfs-agent)"` and remove

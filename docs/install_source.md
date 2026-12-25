@@ -15,7 +15,7 @@ Builds and installs `cav`, and `cavs-lfs-agent` from a sibling `cavs-oss`
 checkout when one is present:
 
 ```sh
-git clone https://github.com/orelvis15/cavs-hub-cli
+git clone https://github.com/Bit-Lake-Lab/cavs-hub-cli
 cd cavs-hub-cli
 ./build-install.sh
 ```
@@ -31,7 +31,7 @@ Useful flags / environment:
 ## Option B — `cargo install`
 
 ```sh
-cargo install --git https://github.com/orelvis15/cavs-hub-cli
+cargo install --git https://github.com/Bit-Lake-Lab/cavs-hub-cli
 ```
 
 or from a local checkout:

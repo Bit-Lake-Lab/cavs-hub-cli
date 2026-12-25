@@ -1,7 +1,7 @@
 //! `cav` — the CAVS Node command-line client.
 //!
 //! This is the tool users install with
-//! `curl -fsSL https://raw.githubusercontent.com/orelvis15/cavs-hub-cli/main/install.sh | sh`.
+//! `curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | sh`.
 //! It talks to the CAVS
 //! Hub control plane (the Go API in the `cavshub` repo) over HTTPS and wires a
 //! local Git repository up to the CAVS custom Git LFS transfer agent
