@@ -4,14 +4,17 @@
 > Point it at a local dev stack or a self-hosted deployment with `--api` or
 > `$CAVS_API`.
 
-The **CAVS Node** command-line client — the `cav` command. See
-[Install](#install) below for the one-line install.
+The command-line client for **CAVS Hub** (also called CAVS Node): the `cav` command. CAVS Hub
+stores large files once and transfers only the bytes a client is missing.
 
-It is a thin client for the CAVS Node control plane (the Go API in the `cavshub`
-repo). It authenticates with a CAVS access token, connects a local Git
+`cav` is a thin client for the Hub's control plane. It authenticates with a CAVS access token, connects a local Git
 repository to a Hub repository, and wires Git LFS up to the CAVS custom transfer
 agent (`cavs-lfs-agent`, from the [`cavs-oss`](https://github.com/orelvis15/cavs-oss)
-repo) so only content-defined-chunked, deduplicated bytes travel on push/pull.
+repo) so only content-defined-chunked, deduplicated bytes travel on push/pull. It can also
+upload, download and verify files without Git.
+
+**Requirements:** `git` and `git-lfs` (for `repo connect`, `push` and `pull`), and an account on a
+CAVS Hub with an access token (`cavs_pat_…`, `cavs_ci_…` or `cavs_repo_…`).
 
 ## Install
 
@@ -20,11 +23,24 @@ repo) so only content-defined-chunked, deduplicated bytes travel on push/pull.
 curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | sh
 
 # Pin a specific version:
-curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | CAVS_VERSION=0.1.0 sh
+curl -fsSL https://raw.githubusercontent.com/Bit-Lake-Lab/cavs-hub-cli/main/install.sh | CAVS_VERSION=0.2.1 sh
 
 # From source (this repo). Builds `cav`, and `cavs-lfs-agent` from a sibling
 # cavs-oss checkout if present:
 ./build-install.sh
+```
+
+Prebuilt binaries: macOS (arm64, x86_64), Linux glibc (arm64, x86_64) and Windows x86_64. The
+script covers macOS and Linux; on Windows, see [docs/install_windows.md](docs/install_windows.md).
+Per-platform guides: [`docs/`](docs/README.md).
+
+## Quick start
+
+```sh
+cav doctor                                   # checks git, git-lfs and Hub connectivity
+cav login                                    # paste a cavs_… access token
+cd my-repo && cav repo connect <org>/<repo>  # route this repository's large files through CAVS
+cav push                                     # or plain `git push`
 ```
 
 ## Uninstall
@@ -52,6 +68,16 @@ hand: `rm "$(command -v cav)" "$(command -v cavs-lfs-agent)"` and delete
 | `cav install-lfs` | Configure just the LFS transfer agent for the current repo. |
 | `cav status` | Print the config path, API base and login state (no network). |
 | `cav update` | Update `cav` in place to the latest published release (`--check` to only report). |
+| `cav doctor` | Diagnose the local environment (git, git-lfs) and Hub connectivity. |
+| `cav config list` / `get <key>` / `set <key> <value>` | Inspect or edit the stored configuration. |
+| `cav init` / `cav clone` | Create or clone a Git repository (`clone --connect` also connects it to CAVS). |
+| `cav push` / `cav pull` / `cav sync` | Git push, pull, or pull then push, with large files through CAVS. |
+| `cav repo index` | Upload the repository's Git index to the Hub. |
+| `cav artifacts` / `cav search` / `cav storage` | List an organization's artifacts, search repositories and commits, show storage usage. |
+| `cav snapshot` / `cav release` | Queue a storage snapshot; list the connected repository's releases. |
+| `cav upload` / `cav download <oid>` / `cav verify` | Work with files without Git: upload, download by SHA-256, check they are on the Hub. |
+
+Global flags: `--api <url>`, `--json` (machine-readable output for the data commands), `--quiet`.
 
 ## Configuration
 
@@ -96,10 +122,13 @@ their scopes, so `whoami`, listing repos and `repo connect` all work.
 
 ## Relationship to other repos
 
-- **`cavs-oss`** — the open-source CAVS core (Rust): chunking, store, formats,
-  and the `cavs-lfs-agent` transfer agent this CLI wires into Git.
-- **`cavshub`** — the CAVS Node control plane (Go API + React dashboard) this CLI
+- **[Bit-Lake-Lab/cavs](https://github.com/Bit-Lake-Lab/cavs)** (formerly `cavs-oss`) — the
+  open-source CAVS core (Rust): chunking, store, formats, and the `cavs-lfs-agent` transfer agent
+  this CLI wires into Git. Website: [bitlakelab.com/cavs](https://bitlakelab.com/cavs).
+- **`cavshub`** (private) — the CAVS Hub control plane (Go API + React dashboard) this CLI
   authenticates against.
+- **[Bit-Lake-Lab/cavs-sdks](https://github.com/Bit-Lake-Lab/cavs-sdks)** — the Python and
+  TypeScript SDKs and the GitHub Action for the same Hub.
 
 ## Documentation
 
