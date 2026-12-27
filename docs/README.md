@@ -1,6 +1,6 @@
 # CAVS Node CLI documentation
 
-Internal documentation for the `cav` command line tool.
+Documentation for the `cav` command line tool.
 
 ## Installation
 
@@ -27,6 +27,7 @@ It installs two binaries:
 ## After installing
 
 ```sh
+cav doctor                       # git, git-lfs (required) and Hub connectivity
 cav status                       # config path, API base, login state
 cav login                        # paste a cavs_ access token from the dashboard
 cav repo connect <org>/<repo>    # run inside your Git repo
